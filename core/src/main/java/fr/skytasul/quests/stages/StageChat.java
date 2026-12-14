@@ -3,7 +3,7 @@ package fr.skytasul.quests.stages;
 import com.cryptomorin.xseries.XMaterial;
 import fr.skytasul.quests.api.QuestsPlugin;
 import fr.skytasul.quests.api.editors.parsers.AbstractParser;
-import fr.skytasul.quests.api.editors.parsers.TransparentParser;
+import fr.skytasul.quests.api.editors.parsers.PlainTextParser;
 import fr.skytasul.quests.api.gui.ItemUtils;
 import fr.skytasul.quests.api.localization.Lang;
 import fr.skytasul.quests.api.options.QuestOption;
@@ -240,7 +240,7 @@ public class StageChat extends AbstractStage implements Listener {
 		}
 
 		private void launchEditor(Player p) {
-			var parser = !isRegex ? new TransparentParser() : new AbstractParser<String>() {
+			var parser = !isRegex ? new PlainTextParser() : new AbstractParser<String>() {
 				@Override
 				public @NotNull String parse(@NotNull String string) throws ParsingError {
 					try {

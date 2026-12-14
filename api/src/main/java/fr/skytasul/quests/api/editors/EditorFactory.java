@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Nullable;
 import com.cryptomorin.xseries.XMaterial;
 
 import fr.skytasul.quests.api.editors.parsers.AbstractParser;
-import fr.skytasul.quests.api.editors.parsers.TransparentParser;
+import fr.skytasul.quests.api.editors.parsers.PlainTextParser;
 import fr.skytasul.quests.api.npcs.BqNpc;
 
 public interface EditorFactory {
@@ -22,7 +22,7 @@ public interface EditorFactory {
 	public <T> @NotNull TextEditorBuilder<T> createTextEditorBuilderParser(@NotNull Player player, @NotNull AbstractParser<T> parser, @NotNull Runnable cancelCallback, @NotNull Consumer<T> endCallback);
 
 	public default @NotNull TextEditorBuilder<String> createTextEditorBuilderString(@NotNull Player player, @NotNull Runnable cancelCallback, @NotNull Consumer<String> endCallback) {
-		return createTextEditorBuilderParser(player, new TransparentParser(), cancelCallback, endCallback);
+		return createTextEditorBuilderParser(player, new PlainTextParser(), cancelCallback, endCallback);
 	}
 
 	abstract class TextEditorBuilder<T> {

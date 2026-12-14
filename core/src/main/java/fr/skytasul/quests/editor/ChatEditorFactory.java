@@ -10,7 +10,7 @@ import fr.skytasul.quests.api.editors.Editor;
 import fr.skytasul.quests.api.editors.TextEditor;
 import fr.skytasul.quests.api.editors.TextListEditor;
 import fr.skytasul.quests.api.editors.parsers.AbstractParser;
-import fr.skytasul.quests.api.editors.parsers.TransparentParser;
+import fr.skytasul.quests.api.editors.parsers.PlainTextParser;
 import fr.skytasul.quests.api.utils.messaging.MessageType;
 import fr.skytasul.quests.api.utils.messaging.MessageUtils;
 
@@ -35,7 +35,7 @@ public class ChatEditorFactory extends AbstractEditorFactory {
 			if (indication != null)
 				MessageUtils.sendMessage(player, indication, MessageType.DefaultMessageType.PREFIXED);
 			if (allowMultiline && forceMultiline) {
-				if (!(parser instanceof TransparentParser)) throw new UnsupportedOperationException();
+				if (!(parser instanceof PlainTextParser)) throw new UnsupportedOperationException();
 				var endCallback = (Consumer<String>) super.endCallback;
 				return new TextListEditor(player, cancelCallback, stringList -> endCallback.accept(String.join("\n", stringList)),
 						initialString == null ? List.of() : List.of(initialString.split("\n")));
