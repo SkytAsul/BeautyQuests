@@ -164,7 +164,9 @@ public class SelectBlockGUI extends LayoutedGUI.LayoutedRowsGUI {
 					event.refreshGuiReopen();
 				})
 				.setIndication(Lang.BLOCK_DATA.quickFormat("available_datas", availableData))
-				.setInitialString(blockData)
+				.setInitialString(blockData == null
+						? null
+						: blockData.substring(1, blockData.length() - 1)) // removes [ and ]
 				.addReset(() -> {
 					blockData = null;
 					event.refreshGuiReopen();
