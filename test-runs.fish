@@ -2,7 +2,7 @@
 
 set start_timeout 60
 
-set container_name "mc"
+set container_name "beautyquests-test"
 set container_engine "docker"
 
 function fail
@@ -25,16 +25,11 @@ set container_image "docker.io/itzg/minecraft-server"
 
 echo "BeautyQuests JAR file: $bq_jar"
 
-function test_ver
+function test_ver -a mc_version server_type container_image_version
     echo
 
-    set mc_version $argv[1]
     echo "Version: $mc_version"
-
-    set server_type $argv[2]
     echo "Server type: $server_type"
-
-    set container_image_version $argv[3]
 
     set -l extra_args $argv[4..]
 
@@ -107,3 +102,5 @@ end
 for mc_version in "26.1.2" "26.2" "26.3"
     test_ver $mc_version paper java25
 end
+
+test_ver "26.4.1" paper java25 -e PAPER_CHANNEL=EXPERIMENTAL
